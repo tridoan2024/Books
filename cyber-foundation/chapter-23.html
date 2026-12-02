@@ -120,8 +120,8 @@ h.style.setProperty('--reader-font-family',F[g('family','serif')]||F.serif);}cat
     Attacker-&gt;&gt;API2: Frame 2: POST /redeem (coupon=SAVE50)
     API1-&gt;&gt;DB: SELECT redeemed FROM coupons WHERE code=&#x27;SAVE50&#x27; -&gt; FALSE
     API2-&gt;&gt;DB: SELECT redeemed FROM coupons WHERE code=&#x27;SAVE50&#x27; -&gt; FALSE (TOCTOU Window)
-    API1-&gt;&gt;DB: UPDATE coupons SET redeemed=TRUE; grant $50
-    API2-&gt;&gt;DB: UPDATE coupons SET redeemed=TRUE; grant $50 AGAIN</code></pre>
+    API1-&gt;&gt;DB: UPDATE coupons SET redeemed=TRUE -&gt; grant $50
+    API2-&gt;&gt;DB: UPDATE coupons SET redeemed=TRUE -&gt; grant $50 AGAIN</code></pre>
 <p><strong>Why (Formal &amp; Adversarial Lens).</strong> Historically, internet jitter spread concurrent HTTP/1.1 requests across 10–50 ms, making tiny race windows noisy to hit. In 2023, James Kettle popularized the <strong>HTTP/2 Single-Packet Attack</strong>: pre-sending all headers/body bytes except the final <code>END_STREAM</code> byte across 20 multiplexed streams inside one TCP connection, then flushing the final 20 frames inside <strong>a single ~1500-byte TCP packet</strong>—delivering 20 requests to backend workers within <strong>sub-millisecond synchronization</strong> and reliably breaking un-locked check-then-act logic.</p>
 <p><strong>How.</strong> Never implement financial balances, coupon redemptions, MFA attempt counters, or quota checks via application-level <code>SELECT -&gt; if -&gt; UPDATE</code>. Enforce <strong>database-level atomicity</strong>:</p>
 <ul><li><strong>Atomic Conditional Updates:</strong> <code>UPDATE accounts SET balance = balance - $1 WHERE id = $2 AND balance &gt;= $1 RETURNING balance;</code> (zero rows affected = insufficient funds; serialized cleanly at the row lock).</li><li><strong>Pessimistic Row Locks or Serializable Isolation:</strong> <code>BEGIN; SELECT ... FROM coupons WHERE code = $1 FOR UPDATE; ... COMMIT;</code></li><li><strong>Unique Idempotency Keys (<code>UNIQUE (tenant_id, idempotency_key)</code>):</strong> Reject duplicate concurrent mutations cleanly at the database unique constraint.</li></ul>

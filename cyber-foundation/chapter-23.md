@@ -144,8 +144,8 @@ sequenceDiagram
     Attacker->>API2: Frame 2: POST /redeem (coupon=SAVE50)
     API1->>DB: SELECT redeemed FROM coupons WHERE code='SAVE50' -> FALSE
     API2->>DB: SELECT redeemed FROM coupons WHERE code='SAVE50' -> FALSE (TOCTOU Window)
-    API1->>DB: UPDATE coupons SET redeemed=TRUE; grant $50
-    API2->>DB: UPDATE coupons SET redeemed=TRUE; grant $50 AGAIN
+    API1->>DB: UPDATE coupons SET redeemed=TRUE -> grant $50
+    API2->>DB: UPDATE coupons SET redeemed=TRUE -> grant $50 AGAIN
 ```
 
 **Why (Formal & Adversarial Lens).** Historically, internet jitter spread concurrent HTTP/1.1 requests across 10–50 ms, making tiny race windows noisy to hit. In 2023, James Kettle popularized the **HTTP/2 Single-Packet Attack**: pre-sending all headers/body bytes except the final `END_STREAM` byte across 20 multiplexed streams inside one TCP connection, then flushing the final 20 frames inside **a single ~1500-byte TCP packet**—delivering 20 requests to backend workers within **sub-millisecond synchronization** and reliably breaking un-locked check-then-act logic.

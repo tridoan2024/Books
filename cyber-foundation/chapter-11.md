@@ -32,7 +32,7 @@ sequenceDiagram
     participant Client as Client Backend (Confidential)
     participant AS as Authorization Server
 
-    Note over Client: Generate random code_verifier v, state s, nonce n;<br/>code_challenge = BASE64URL(SHA256(v))
+    Note over Client: Generate random code_verifier v, state s, nonce n<br/>code_challenge = BASE64URL(SHA256(v))
     Client->>AS: POST /par (client_auth, redirect_uri, scope, state=s, code_challenge, challenge_method=S256)
     AS-->>Client: 201 Created {request_uri: "urn:ietf:params:oauth:request_uri:bwc4...", expires_in: 60}
     Client-->>UA: 302 Redirect -> AS /authorize?client_id=...&request_uri=urn:...

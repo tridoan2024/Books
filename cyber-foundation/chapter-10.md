@@ -174,7 +174,7 @@ sequenceDiagram
     participant RS as Resource Server (API)
 
     Client->>AS: POST /token + Header DPoP: Sign_sk(htm=POST, htu=/token, jti, iat)
-    Note over AS: Verify DPoP sig & jti uniqueness;<br/>Compute jkt = SHA256(Canonical JWK(pk_dpop))
+    Note over AS: Verify DPoP sig & jti uniqueness<br/>Compute jkt = SHA256(Canonical JWK(pk_dpop))
     AS-->>Client: Access Token (JWT containing claim cnf: {jkt: "..."}) + Refresh Token
     Note over Client: Attacker steals Access Token via network/log leak!<br/>(Attacker lacks non-exportable sk_dpop)
     Client->>RS: GET /api/balance<br/>Authorization: DPoP <access_token><br/>DPoP: Sign_sk(htm=GET, htu=/api/balance, jti, iat, ath=SHA256(access_token))

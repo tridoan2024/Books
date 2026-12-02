@@ -29,11 +29,11 @@ sequenceDiagram
 
     Note over C: Generate ephemeral X25519 share (x, g^x)
     C->>S: ClientHello (supported_versions=1.3, key_share=g^x, SNI, random_C)
-    Note over S: Generate ephemeral share (y, g^y); compute DHE = g^xy<br/>HKDF-Extract/Expand -> Handshake Keys (HS_c, HS_s)<br/>Check downgrade sentinel if TLS 1.2 selected
+    Note over S: Generate ephemeral share (y, g^y), compute DHE = g^xy<br/>HKDF-Extract/Expand -> Handshake Keys (HS_c, HS_s)<br/>Check downgrade sentinel if TLS 1.2 selected
     S->>C: ServerHello (key_share=g^y, random_S)
     Note over C,S: === Encrypted under Handshake Traffic Keys ===
     S->>C: {EncryptedExtensions, [CertificateRequest], Certificate, CertificateVerify, Finished}
-    Note over C: Verify Cert chain + SAN + CertificateVerify sig over Transcript Hash<br/>Verify Server Finished HMAC; derive Application Keys (AP_c, AP_s)
+    Note over C: Verify Cert chain + SAN + CertificateVerify sig over Transcript Hash<br/>Verify Server Finished HMAC, derive Application Keys (AP_c, AP_s)
     C->>S: { [Certificate, CertificateVerify], Finished } + [1-RTT Application Data]
     S-->>C: { NewSessionTicket } + Application Data (AP_s)
 ```
