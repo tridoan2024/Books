@@ -130,7 +130,7 @@ This closing chapter synthesizes the book across four professional dimensions: *
 
 ### 33.3.1 Security Engineering & System-Design Interviews
 
-**What.** Senior, Staff, and Principal Security Engineering interviews—especially at frontier AI laboratories (**Anthropic, OpenAI, Google DeepMind**) and hyperscale AI/compute companies (**Meta, NVIDIA**)—assess how rapidly and rigorously you synthesize identity, cryptography, systems/hardware isolation, web/API boundaries, supply chain, AI/agentic containment, and detection under ambiguity. They span all **24 foundational topics** from `Cyber_Foundation.PNG` plus frontier AI infrastructure threats.
+**What.** Senior, Staff, and Principal Security Engineering interviews—especially at frontier AI laboratories (**Anthropic, OpenAI, Google DeepMind**) and hyperscale AI/compute companies (**Meta, NVIDIA**)—assess how rapidly and rigorously you synthesize identity, cryptography, systems/hardware isolation, web/API boundaries, supply chain, AI/agentic containment, and detection under ambiguity. They span all **24 foundational security engineering interview topics** plus frontier AI infrastructure threats.
 
 **Why (Formal & Adversarial Lens).** Interviewers at top AI and technology companies explicitly screen out "checklist thinkers" who recite compliance frameworks (`"enable WAF, encrypt at rest, use MFA"`) without reasoning about *who the adversary is, where the trust boundary sits, what happens when a single control fails, and what latency or developer-velocity cost each defense imposes*. Demonstrating calm, structured adversarial reasoning under time pressure mirrors real Staff+ architecture reviews.
 

@@ -202,9 +202,9 @@ Every one of the 21 Knowledge Areas in CyBOK v1.1 is covered with engineering de
 - **OWASP Top 10 for LLM Applications 2025:** LLM01 Prompt Injection (Ch. 28) · LLM02 Sensitive Information Disclosure (Ch. 27, 29) · LLM03 Supply Chain (Ch. 25, 27) · LLM04 Data and Model Poisoning (Ch. 27, 28) · LLM05 Improper Output Handling (Ch. 28) · LLM06 Excessive Agency (Ch. 28) · LLM07 System Prompt Leakage (Ch. 28) · LLM08 Vector and Embedding Weaknesses (Ch. 28) · LLM09 Misinformation (Ch. 29) · LLM10 Unbounded Consumption (Ch. 23, 28).
 - **OWASP Top 10 for Agentic Applications (ASI01–ASI10):** ASI01 Agent Goal Hijack · ASI02 Tool Misuse & Exploitation · ASI03 Identity and Privilege Abuse · ASI04 Agentic Supply Chain Vulnerabilities · ASI05 Unexpected Code Execution (RCE) · ASI06 Memory and Context Poisoning · ASI07 Insecure Inter-Agent Communication · ASI08 Cascading Failures · ASI09 Human-Agent Trust Exploitation · ASI10 Rogue Agents (all systematically covered in Ch. 28, with cross-links to Ch. 11–14 and Ch. 25–26).
 
-### Source Coverage Map (All 24 Interview Topics from `Cyber_Foundation.PNG`)
+### Core Security Engineering Interview Coverage Map (24 Essential Topics)
 
-Every fundamental interview concept from the source blueprint maps directly to deep engineering treatment:
+Every core concept tested across senior and Staff+ security engineering interviews maps directly to deep engineering treatment:
 
 | # | Core Concept | Primary Chapter & Section | # | Core Concept | Primary Chapter & Section |
 |---|---|---|---|---|---|
